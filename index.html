@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Joni & Verny</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pink-romantic: #ffafbd;
+            --blue-romantic: #c9ffbf; /* Soft gradient mix */
+            --deep-pink: #e91e63;
+            --ocean-blue: #2196f3;
+        }
+
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        
+        /* Parallax Setup */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .bg-section-1 { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1920'); }
+        .bg-section-2 { background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1920'); background-color: rgba(255, 175, 189, 0.7); background-blend-mode: overlay; }
+
+        /* Floating Menu */
+        .floating-menu {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+        .floating-menu a { color: var(--deep-pink); margin: 0 15px; font-size: 1.2rem; transition: 0.3s; }
+        
+        /* Countdown */
+        #countdown { display: flex; gap: 15px; margin-top: 20px; }
+        .count-box { background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; min-width: 70px; text-align: center; }
+
+        /* Chat List */
+        #chat-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 15px;
+        }
+        .chat-bubble { margin-bottom: 10px; padding: 8px 12px; border-radius: 10px; background: #f0f0f0; border-left: 4px solid var(--deep-pink); }
+
+        .btn-copy { cursor: pointer; color: var(--ocean-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="floating-menu">
+        <a href="#home"><i class="fas fa-home"></i></a>
+        <a href="#couple"><i class="fas fa-heart"></i></a>
+        <a href="#event"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#gift"><i class="fas fa-gift"></i></a>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#qrModal"><i class="fas fa-qrcode"></i></a>
+    </nav>
+
+    <section id="home" class="parallax bg-section-1 text-center">
+        <div class="overlay-text animate__animated animate__fadeIn">
+            <h1 style="font-family: 'Dancing Script', cursive; font-size: 4rem;">Joni & Verny</h1>
+            <p class="lead">Kami Mengundang Anda dalam Kebahagiaan Kami</p>
+            <div id="countdown">
+                <div class="count-box"><span id="days">00</span><br><small>Hari</small></div>
+                <div class="count-box"><span id="hours">00</span><br><small>Jam</small></div>
+                <div class="count-box"><span id="minutes">00</span><br><small>Menit</small></div>
+                <div class="count-box"><span id="seconds">00</span><br><small>Detik</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="event" class="parallax bg-section-2">
+        <div class="container bg-white p-5 rounded-4 shadow text-dark text-center" style="max-width: 700px; opacity: 0.95;">
+            <h2 style="font-family: 'Dancing Script', cursive;">Akad & Resepsi</h2>
+            <hr>
+            <p><strong>Minggu, 19 April 2026</strong></p>
+            <p>Pukul 09.00 WIB - Selesai</p>
+            <p>Jl. Maju Mundur 12, Surabaya</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2823682,112.6994013" target="_blank" class="btn btn-primary mt-3">
+                <i class="fas fa-map-marker-alt"></i> Buka Google Maps
+            </a>
+        </div>
+    </section>
+
+    <section id="gift" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 text-center">
+                    <h3>Kirim Hadiah</h3>
+                    <div class="card p-4 border-0 shadow-sm">
+                        <p>BCA - 12374892</p>
+                        <p>a/n Joni Hamarlambang</p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="copyText('12374892')">Salin No. Rekening</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3>Ucapan Doa</h3>
+                    <div id="chat-container" class="mb-3 shadow-sm">
+                        <div class="chat-bubble"><strong>Budi:</strong> Selamat menempuh hidup baru ya!</div>
+                        <div class="chat-bubble"><strong>Sari:</strong> Lancar sampai hari H bro Joni!</div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="guestName" class="form-control" placeholder="Nama">
+                        <input type="text" id="guestWish" class="form-control" placeholder="Ucapan">
+                        <button class="btn btn-danger" onclick="sendWish()">Kirim</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="qrModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <h4>Check-In / Out QR Code</h4>
+                <div class="py-3">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=JoniVernyWedding" alt="QR Code" class="img-fluid">
+                </div>
+                <p>Tunjukkan QR ini kepada petugas penerima tamu.</p>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-primary text-white">
+                <strong class="me-auto">Sistem</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMsg"></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Countdown Timer
+        const targetDate = new Date("April 19, 2026 09:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            $("#days").text(d); $("#hours").text(h); $("#minutes").text(m); $("#seconds").text(s);
+        }, 1000);
+
+        // Copy Function
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            showToast("Nomor rekening berhasil disalin!");
+        }
+
+        // Wish Function
+        function sendWish() {
+            const name = $("#guestName").val();
+            const wish = $("#guestWish").val();
+            if(name && wish) {
+                const html = `<div class="chat-bubble"><strong>${name}:</strong> ${wish}</div>`;
+                $("#chat-container").prepend(html);
+                $("#guestName, #guestWish").val("");
+                showToast("Terima kasih atas ucapannya!");
+            }
+        }
+
+        function showToast(msg) {
+            $("#toastMsg").text(msg);
+            const toast = new bootstrap.Toast(document.getElementById('liveToast'));
+            toast.show();
+        }
+    </script>
+</body>
+</html>
